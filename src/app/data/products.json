@@ -1,0 +1,37 @@
+[
+  {
+    "id": "1",
+    "name": "Notebook Dell Inspiron",
+    "description": "Notebook com processador Intel Core i5, 8GB RAM, 256GB SSD",
+    "price": 3299.99,
+    "category": "Informática"
+  },
+  {
+    "id": "2",
+    "name": "Mouse Logitech MX Master",
+    "description": "Mouse sem fio ergonômico com precisão profissional",
+    "price": 449.9,
+    "category": "Periféricos"
+  },
+  {
+    "id": "3",
+    "name": "Teclado Mecânico Keychron",
+    "description": "Teclado mecânico RGB com switches blue",
+    "price": 599.0,
+    "category": "Periféricos"
+  },
+  {
+    "id": "4",
+    "name": "Monitor LG UltraWide 29",
+    "description": "Monitor 29 polegadas UltraWide Full HD IPS",
+    "price": 1899.0,
+    "category": "Monitores"
+  },
+  {
+    "id": "5",
+    "name": "Webcam Logitech C920",
+    "description": "Webcam Full HD 1080p com microfone integrado",
+    "price": 389.9,
+    "category": "Periféricos"
+  }
+]

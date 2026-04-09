@@ -1,0 +1,40 @@
+<div class="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 p-5">
+  <h3 class="text-lg text-gray-800 dark:text-gray-100 mb-4">Resumo do Pedido</h3>
+
+  <div
+    class="space-y-3 mb-4"
+    [class.max-h-64]="compact()"
+    [class.overflow-y-auto]="compact()"
+  >
+    @for (item of items(); track item.id) {
+      <div class="flex justify-between text-sm">
+        <div class="flex-1">
+          <p class="text-gray-800 dark:text-gray-100">{{ item.name }}</p>
+          <p class="text-gray-500 dark:text-gray-400">Qtd: {{ item.quantity }}</p>
+        </div>
+        <p class="text-gray-800 dark:text-gray-100">
+          R$ {{ (item.price * item.quantity).toFixed(2) }}
+        </p>
+      </div>
+    }
+  </div>
+
+  <div class="border-t border-gray-200 dark:border-gray-800 pt-4">
+    <div class="flex justify-between mb-2">
+      <span class="text-sm text-gray-600 dark:text-gray-400">Subtotal</span>
+      <span class="text-sm text-gray-800 dark:text-gray-100">
+        R$ {{ totalPrice().toFixed(2) }}
+      </span>
+    </div>
+    <div class="flex justify-between mb-2">
+      <span class="text-sm text-gray-600 dark:text-gray-400">Frete</span>
+      <span class="text-sm text-gray-800 dark:text-gray-100">Grátis</span>
+    </div>
+    <div class="flex justify-between pt-2 border-t border-gray-200 dark:border-gray-800">
+      <span class="text-gray-800 dark:text-gray-100">Total</span>
+      <span class="text-xl text-gray-800 dark:text-gray-100">
+        R$ {{ totalPrice().toFixed(2) }}
+      </span>
+    </div>
+  </div>
+</div>

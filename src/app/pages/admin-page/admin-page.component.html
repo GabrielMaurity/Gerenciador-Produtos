@@ -1,0 +1,65 @@
+<div class="max-w-4xl mx-auto px-6 py-8">
+  <div class="mb-8">
+    <h1 class="text-3xl text-gray-800 dark:text-gray-100 mb-2">Administração de Produtos</h1>
+    <p class="text-gray-500 dark:text-gray-400">Gerencie o catálogo de produtos da loja</p>
+  </div>
+
+  @if (!showForm() && !editingProduct()) {
+    <button
+      type="button"
+      (click)="openAddForm()"
+      class="mb-6 px-6 py-3 bg-gray-800 dark:bg-gray-100 text-white dark:text-gray-900 rounded-lg hover:bg-gray-700 dark:hover:bg-gray-200 transition-colors flex items-center gap-2"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="w-5 h-5"
+      >
+        <path d="M5 12h14" />
+        <path d="M12 5v14" />
+      </svg>
+      Adicionar Produto
+    </button>
+  }
+
+  @if (showForm() && !editingProduct()) {
+    <div class="mb-6">
+      <app-product-form
+        title="Novo Produto"
+        (saved)="onAddSaved($event)"
+        (cancelled)="cancelForm()"
+      />
+    </div>
+  }
+
+  @if (editingProduct(); as ed) {
+    <div class="mb-6">
+      <app-product-form
+        title="Editar Produto"
+        [initialData]="ed"
+        (saved)="onUpdateSaved($event)"
+        (cancelled)="cancelForm()"
+      />
+    </div>
+  }
+
+  <app-product-list
+    [products]="products()"
+    (edit)="startEdit($event)"
+    (deleteId)="requestDelete($event)"
+  />
+
+  <app-delete-confirm-modal
+    [isOpen]="deleteTarget() !== null"
+    [productName]="deleteTarget()?.name ?? ''"
+    (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()"
+  />
+</div>

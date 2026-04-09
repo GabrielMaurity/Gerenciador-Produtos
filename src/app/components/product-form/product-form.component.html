@@ -1,0 +1,102 @@
+<div class="bg-white dark:bg-gray-900 p-6 rounded-lg border border-gray-200 dark:border-gray-800">
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-xl text-gray-800 dark:text-gray-100">{{ title() }}</h2>
+    <button
+      type="button"
+      (click)="cancel()"
+      class="p-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-md transition-colors"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="w-5 h-5 text-gray-500 dark:text-gray-400"
+      >
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <form (submit)="onSubmit($event)" class="space-y-4">
+    <div>
+      <label for="pf-name" class="block text-sm text-gray-600 dark:text-gray-400 mb-1">
+        Nome do Produto ROBERTO TESTE
+      </label>
+      <input
+        id="pf-name"
+        type="text"
+        required
+        [value]="name()"
+        (input)="name.set($any($event.target).value)"
+        class="w-full px-4 py-2 bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-700 text-gray-800 dark:text-gray-100"
+        placeholder="Digite o nome"
+      />
+    </div>
+
+    <div>
+      <label for="pf-desc" class="block text-sm text-gray-600 dark:text-gray-400 mb-1">
+        Descrição
+      </label>
+      <textarea
+        id="pf-desc"
+        required
+        rows="3"
+        [value]="description()"
+        (input)="description.set($any($event.target).value)"
+        class="w-full px-4 py-2 bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-700 text-gray-800 dark:text-gray-100 resize-none"
+        placeholder="Digite a descrição"
+      ></textarea>
+    </div>
+
+    <div>
+      <label for="pf-price" class="block text-sm text-gray-600 dark:text-gray-400 mb-1">Preço</label>
+      <input
+        id="pf-price"
+        type="number"
+        required
+        min="0"
+        step="0.01"
+        [value]="price()"
+        (input)="updatePriceFromInput($any($event.target).value)"
+        class="w-full px-4 py-2 bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-700 text-gray-800 dark:text-gray-100"
+        placeholder="0.00"
+      />
+    </div>
+
+    <div>
+      <label for="pf-cat" class="block text-sm text-gray-600 dark:text-gray-400 mb-1">Categoria</label>
+      <input
+        id="pf-cat"
+        type="text"
+        required
+        [value]="category()"
+        (input)="category.set($any($event.target).value)"
+        class="w-full px-4 py-2 bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-700 text-gray-800 dark:text-gray-100"
+        placeholder="Digite a categoria"
+      />
+    </div>
+
+    <div class="flex gap-2 pt-2">
+      <button
+        type="submit"
+        class="flex-1 px-6 py-2 bg-gray-800 dark:bg-gray-100 text-white dark:text-gray-900 rounded-md hover:bg-gray-700 dark:hover:bg-gray-200 transition-colors"
+      >
+        {{ initialData() ? 'Atualizar' : 'Adicionar' }}
+      </button>
+      <button
+        type="button"
+        (click)="cancel()"
+        class="px-6 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+      >
+        Cancelar
+      </button>
+    </div>
+  </form>
+</div>
