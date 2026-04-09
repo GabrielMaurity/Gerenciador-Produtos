@@ -1,0 +1,1 @@
+import{I as a,ga as i}from"./chunk-ZB4R2Y4N.js";var o=class t{_state=i(null);state=this._state.asReadonly();success(s,e=3500){this._state.set({message:s}),window.setTimeout(()=>this._state.set(null),e)}dismiss(){this._state.set(null)}static \u0275fac=function(e){return new(e||t)};static \u0275prov=a({token:t,factory:t.\u0275fac,providedIn:"root"})};export{o as a};
